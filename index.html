@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4e9 50%, #fff5f7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 16px;
+            background: rgba(255, 182, 193, 0.6);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .heart::before {
+            left: 10px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1);
+            }
+        }
+
+        /* Container for boxes */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .boxes-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        /* Box styling */
+        .box {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 135, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .box:hover::before {
+            left: 100%;
+        }
+
+        .box:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 105, 135, 0.4);
+        }
+
+        .box h2 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .box p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            margin-top: 10px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.4s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 35px;
+            color: #999;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: all 0.3s ease;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            color: #ff6b9d;
+            background: #ffe4e9;
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            color: #ff6b9d;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* I Love You section */
+        .love-container {
+            column-count: 3;
+            column-gap: 15px;
+            color: #ff1744;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        /* Feelings section */
+        .feelings-content {
+            color: #333;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .feelings-content p {
+            margin-bottom: 20px;
+        }
+
+        .feelings-content p:first-of-type {
+            font-weight: 600;
+            color: #ff6b9d;
+        }
+
+        .feelings-content p:last-of-type {
+            text-align: right;
+            font-style: italic;
+            color: #ff6b9d;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .box {
+                padding: 30px 40px;
+            }
+
+            .box h2 {
+                font-size: 18px;
+            }
+
+            .love-container {
+                column-count: 2;
+                font-size: 14px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-content h2 {
+                font-size: 24px;
+            }
+
+            .feelings-content {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .love-container {
+                column-count: 1;
+            }
+
+            .box {
+                padding: 25px 30px;
+            }
+        }
+
+        /* Custom scrollbar */
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #ffb6c1;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #ff6b9d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background floating hearts will be added here by JavaScript -->
+
+    <div class="container">
+        <div class="boxes-wrapper">
+            <!-- Box 1: I Love You -->
+            <div class="box" id="loveBox">
+                <h2>I love you till the end of my life ❤️</h2>
+                <p>Click to see my heart</p>
+            </div>
+
+            <!-- Box 2: Feelings -->
+            <div class="box" id="feelingsBox">
+                <h2>What my feelings say</h2>
+                <p>Click to read my soul</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for I Love You -->
+    <div class="modal" id="loveModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('loveModal')">&times;</button>
+            <h2>My Love For You</h2>
+            <div class="love-container" id="loveText"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Feelings -->
+    <div class="modal" id="feelingsModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('feelingsModal')">&times;</button>
+            <h2>From My Heart to Yours</h2>
+            <div class="feelings-content">
+                <p>My Dearest Love,</p>
+                
+                <p>There are moments in life when words feel inadequate to express the depth of what the heart holds. This is one of those moments. Yet, I write to you because you deserve to know the truth that lives within me—a truth that has grown stronger with every sunrise we've shared and every quiet evening we've spent together.</p>
+                
+                <p>You are my partner, my confidant, and my greatest blessing. In you, I have found a love that is both my anchor and my wings—a love that grounds me in moments of uncertainty and lifts me toward dreams I never thought possible.</p>
+                
+                <p>I see the man you are, not just in grand gestures, but in the quiet ways you show your care. In the way you listen when I speak, the way you hold me when words aren't enough, and the way you stand beside me, never ahead, never behind, but always together. You have taught me that love is not about perfection, but about choosing each other, again and again, through every season of life.</p>
+                
+                <p>I admire your strength, your kindness, and the gentle way you move through the world. You make me want to be better—not because you demand it, but because your presence inspires it. With you, I am safe to be vulnerable, to dream, to grow, and to simply be myself.</p>
+                
+                <p>I want you to know that my commitment to you is unwavering. Through the joys and the challenges, through the laughter and the tears, I choose you. I choose us. I promise to stand by your side, to support your dreams, to celebrate your victories, and to hold your hand through every storm.</p>
+                
+                <p>You are my today and all of my tomorrows. You are the love I prayed for, the partner I dreamed of, and the home my heart has always been searching for.</p>
+                
+                <p>Thank you for being you. Thank you for loving me. Thank you for building this beautiful life with me.</p>
+                
+                <p>Forever yours, with all my heart,<br>Your Love ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating hearts in background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animation = `float-up ${5 + Math.random() * 5}s ease-in infinite`;
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Create hearts continuously
+        setInterval(createHeart, 800);
+
+        // Generate "I Love You" 10,011 times
+        function generateLoveText() {
+            const container = document.getElementById('loveText');
+            if (container.innerHTML === '') {
+                let text = '';
+                for (let i = 1; i <= 10011; i++) {
+                    text += `I Love You ❤️ `;
+                }
+                container.innerHTML = text;
+            }
+        }
+
+        // Open modals with heart burst
+        document.getElementById('loveBox').addEventListener('click', function() {
+            document.getElementById('loveModal').classList.add('active');
+            generateLoveText();
+            createHeartBurst();
+        });
+
+        document.getElementById('feelingsBox').addEventListener('click', function() {
+            document.getElementById('feelingsModal').classList.add('active');
+            createHeartBurst();
+        });
+
+        // Close modal function
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal when clicking outside content
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Heart burst animation when opening modal
+        function createHeartBurst() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.animation = `float-up ${2 + Math.random() * 2}s ease-out`;
+                    heart.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
